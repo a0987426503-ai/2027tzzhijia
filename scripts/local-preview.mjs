@@ -64,7 +64,7 @@ function startServer(port, shouldOpen) {
   server.listen(port, '127.0.0.1', () => {
     const url = `http://127.0.0.1:${port}/`;
     console.log('====================================================');
-    console.log('2027跨境梯测录 本地预览服务已启动');
+    console.log('2027梯子之家 本地预览服务已启动');
     console.log(`访问地址: ${url}`);
     console.log('保持此窗口运行即可本地完整预览全站 72 个页面与站内检索。');
     console.log('====================================================');

@@ -76,8 +76,8 @@ const rows = [
 ---
 
 <ClaretLedgerShell
-  title={`${matchup.title} 2027 详细对比`}
-  description={`${brandA.brand.name} 与 ${brandB.brand.name} 2027 年在专线架构、月付价格、年付折扣与协议栈方面的客观参数对比。`}
+  title={`${brandA.brand.name} vs ${brandB.brand.name} 哪个好？2027 机场推荐深度对比`}
+  description={`${brandA.brand.name} 与 ${brandB.brand.name} 2027 年在 IEPL/IPLC 专线表现、月付起步价、年付优惠与协议兼容性方面的详细评测对比。`}
   canonicalPath={`/compare/${matchup.pair}/`}
   breadcrumbs={[
     { name: ledgerSite.ui_meta.nav_home_label, url: '/' },
@@ -87,10 +87,10 @@ const rows = [
 >
   <section class="rounded-xl border border-[#DAD6CC] bg-white p-6">
     <span class="inline-flex items-center rounded bg-[#7A1E3D] px-2.5 py-0.5 text-xs font-bold text-white whitespace-nowrap">
-      1v1 规格比对
+      1v1 深度对比
     </span>
     <h1 class="mt-3 text-2xl font-extrabold text-[#1B1F26] sm:text-3xl">
-      {brandA.brand.name} vs {brandB.brand.name}：2027 参数实测对照
+      {brandA.brand.name} vs {brandB.brand.name}：2027 机场推荐实测对比
     </h1>
 
     <div class="ledger-table-wrap mt-5 rounded-lg border border-[#DAD6CC]">
@@ -133,7 +133,7 @@ const rows = [
               href={`/reviews/${p.brand.slug}/`}
               class="rounded-md border border-[#DAD6CC] bg-white px-3 py-1.5 text-xs font-semibold text-[#1B1F26] whitespace-nowrap hover:border-[#7A1E3D]"
             >
-              查看完整档案
+              查看完整评测
             </a>
             <AffiliateLink
               href={p.brand.affiliate_url}

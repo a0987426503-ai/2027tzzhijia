@@ -10,8 +10,8 @@ import {
 ---
 
 <ClaretLedgerShell
-  title="2027 六维量化榜单矩阵"
-  description="2027 跨境梯测录六大独立维度排行榜：综合参数总榜、低门槛月付、每 GB 成本、长期年付、IEPL/IPLC 专线与不限时按量备用榜。"
+  title="2027 稳定高速机场推荐排行榜：六维实测榜单"
+  description="机场推荐 2027 六大维度实测榜单：综合总榜、低价月付榜、每 GB 性价比榜、长期年付榜、IEPL/IPLC 专线机场榜与老牌运营资历榜。"
   canonicalPath="/ranking/"
   breadcrumbs={[
     { name: ledgerSite.ui_meta.nav_home_label, url: '/' },
@@ -21,17 +21,17 @@ import {
 >
   <section class="rounded-xl border border-[#DAD6CC] bg-white p-6">
     <span class="inline-flex items-center rounded bg-[#7A1E3D] px-2.5 py-0.5 text-xs font-bold text-white whitespace-nowrap">
-      六维量化榜单矩阵
+      六维实测榜单
     </span>
     <h1 class="mt-3 text-2xl font-extrabold text-[#1B1F26] sm:text-3xl">
-      2027 六维机场梯子榜单：按指标拆解排位
+      2027 机场推荐排行榜：六大核心维度实测排名
     </h1>
     <p class="mt-2 text-sm text-[#3B4252]">
-      依据 {ledgerSite.data_updated_at} 统一核验口径，将全库品牌按综合分、月付门槛、每 GB 单价、年付性价比、专线架构与不限时备用包六个维度分别列榜。
+      依据 {ledgerSite.data_updated_at} 最新核验数据，从综合实力、月付门槛、流量单价、年付优惠、专线架构与运营资历六个维度为您提供客观稳定的机场推荐排行。
     </p>
   </section>
 
-  <BenchmarkSpotlightCard provider={topBenchmarkProvider} label="六维榜单全维度基准 #1" />
+  <BenchmarkSpotlightCard provider={topBenchmarkProvider} label="2027 综合榜首机场推荐 #1" />
 
   {sixLeaderboards.map((board) => (
     <section id={`board-${board.key}`} class="scroll-mt-20 rounded-xl border border-[#DAD6CC] bg-white p-5 sm:p-6">
@@ -87,7 +87,7 @@ import {
                       href={`/reviews/${row.brand_slug}/`}
                       class="rounded border border-[#DAD6CC] bg-[#F7F6F2] px-2.5 py-1 font-semibold text-[#1B1F26] whitespace-nowrap hover:border-[#7A1E3D]"
                     >
-                      档案
+                      评测
                     </a>
                     <AffiliateLink
                       href={row.affiliate_url}

@@ -1,27 +1,27 @@
 {
   "site_id": "claret-ledger-2027",
-  "site_name": "2027跨境梯测录",
-  "site_tagline": "2027 机场梯子专线规格核对、单位流量精算与场景选型台账",
-  "domain": "2027jichangceping.example",
-  "base_url": "https://2027jichangceping.example",
+  "site_name": "2027梯子之家",
+  "site_tagline": "2027 机场推荐与专线梯子实测榜单，专注稳定高速机场评测、性价比对比与靠谱选型",
+  "domain": "2027tizizhijia.mom",
+  "base_url": "https://2027tizizhijia.mom",
   "language": "zh-CN",
   "default_year": 2027,
   "data_updated_at": "2027-01-01",
   "shuffle_seed": 202711,
   "ui_meta": {
-    "badge_text": "2027 实测核验",
+    "badge_text": "2027 机场推荐实测",
     "nav_home_label": "首页总览",
-    "anchor_heading": "首席基准参考档案",
-    "anchor_subheading": "基于 2027 公开套餐定价、专线传输底座与运营周期动态核算",
-    "next_step_heading": "延展核对与专题导航",
-    "next_step_subheading": "快速进入同档位 1v1 对照、六维量化榜单或八大高频场景专题",
-    "disclosure_title": "评估口径与推广合作声明"
+    "anchor_heading": "2027 首席机场推荐",
+    "anchor_subheading": "基于 2027 公开套餐定价、IEPL/IPLC 专线传输与长期稳定表现综合评定",
+    "next_step_heading": "延展选型与专题推荐",
+    "next_step_subheading": "快速进入同档位 1v1 对比、六维机场推荐榜或八大高频场景专题",
+    "disclosure_title": "评测说明与合作声明"
   },
   "disclosure": {
-    "neutrality_statement": "本站仅基于各服务商公开可查的套餐定价、计费周期、专线架构、加密协议栈与运营年份进行结构化核对，客观呈现方案特征与适用门槛。",
+    "neutrality_statement": "本站仅基于各服务商公开可查的套餐定价、计费周期、专线架构、加密协议栈与运营年份进行核验整理，客观呈现机场特征与适用门槛。",
     "affiliate_disclosure": "页面中部分官方直达入口附带合作推荐参数，通过此类入口完成订阅可能为本站带来运营分成，但所有评分算法与榜单排序均独立计算。",
-    "methodology_note": "全站收录总量、月付中位数、每 GB 单价、量化评分与三梯队归属均在静态构建期由单一数据源自动演算生成。",
+    "methodology_note": "全站收录总量、月付中位数、每 GB 单价、量化评分与三梯队归属均在静态构建期由统一数据源自动演算生成。",
     "no_fabrication_policy": "节点实时负载、并发设备限制与流媒体/AI 解锁状态一律以服务商官网最新公告及个人月付试测为准，不编造未核验数据。",
-    "footer_disclaimer": "本站仅提供公开网络服务参数整理与选型参考，不直接提供任何网络接入或代理传输服务。"
+    "footer_disclaimer": "本站仅提供公开网络服务评测整理与选型参考，不直接提供任何网络接入或代理传输服务。"
   }
 }

@@ -3,7 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getApexOrigin } from '../src/lib/domain-anchor.ts';
 import {
-  FIXED_TOP_8_IDS,
+  FIXED_7_8_IDS,
+  FIXED_TOP_3_IDS,
+  SHUFFLED_MID_3_IDS,
   buildComparisonMatchups,
   buildEvaluatedCatalog,
   buildSixLeaderboards,
@@ -47,6 +49,14 @@ const BANNED_CODE_TERMS = [
 ];
 
 const BANNED_SUBDOMAIN_URL_RE = /https?:\/\/(?:www|blog|go|m|cdn)\.[a-z0-9.-]+/gi;
+const BANNED_LEDGER_TITLE_TERMS = [
+  '全库 20 家',
+  '规格核对',
+  '精算台账',
+  '参数总表',
+  '实测参数档案',
+  '名录',
+];
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(ROOT_DIR, relPath), 'utf8'));
@@ -211,16 +221,45 @@ function main() {
     }
   }
 
-  // [Rule e] 强制校验 #1~#8 固定排序与全部维度/专题 #1 置顶
+  // [Rule e] 强制校验 1~3、7~8 固定排序、4~6 及 9+ 确定性重排与全部维度/专题 #1 置顶
   const evaluated = buildEvaluatedCatalog(brands, plans, site);
+  const evaluatedCheck2 = buildEvaluatedCatalog(brands, plans, site);
   if (
-    JSON.stringify(evaluated.slice(0, 8).map((m) => m.brand.id)) !==
-    JSON.stringify([...FIXED_TOP_8_IDS])
+    JSON.stringify(evaluated.map((m) => m.brand.id)) !==
+    JSON.stringify(evaluatedCheck2.map((m) => m.brand.id))
   ) {
-    fail('TOP8', '第 1~8 名固定顺位校验失败');
+    fail('DETERMINISTIC_SEED', '基于 shuffle_seed 的排序不可复现');
+  }
+  const uniqueIds = new Set(evaluated.map((m) => m.brand.id));
+  if (uniqueIds.size !== evaluated.length) {
+    fail('DUP_CATALOG', '全站排序出现重复品牌');
+  }
+  if (
+    JSON.stringify(evaluated.slice(0, 3).map((m) => m.brand.id)) !==
+    JSON.stringify([...FIXED_TOP_3_IDS])
+  ) {
+    fail('TOP3', '第 1~3 名固定顺位校验失败（必须为 环球梯/大佬云/云界线）');
+  }
+  const mid3Ids = evaluated.slice(3, 6).map((m) => m.brand.id);
+  if (
+    mid3Ids.length !== 3 ||
+    JSON.stringify([...mid3Ids].sort()) !==
+      JSON.stringify([...SHUFFLED_MID_3_IDS].sort())
+  ) {
+    fail('MID3', '第 4~6 名必须由 神行加速/榴莲云/闪电鼠 组成');
+  }
+  if (
+    JSON.stringify(evaluated.slice(6, 8).map((m) => m.brand.id)) !==
+    JSON.stringify([...FIXED_7_8_IDS])
+  ) {
+    fail('FIXED78', '第 7~8 名固定顺位校验失败（必须为 极连云/光速云）');
+  }
+  const gntItem = evaluated.find((m) => m.brand.id === 'guangnianti');
+  if (!gntItem || gntItem.effective_rank < 9) {
+    fail('GNT_RANK', `光年梯必须排在第 9 名及以后，当前为 #${gntItem?.effective_rank}`);
   }
   if (evaluated[0]?.brand.id !== 'huanqiuti') {
-    fail('PIN_TOP1', '全库总表第 1 名必须为 huanqiuti');
+    fail('PIN_TOP1', '总表第 1 名必须为 huanqiuti');
   }
 
   const boards = buildSixLeaderboards(evaluated);
@@ -334,10 +373,21 @@ function main() {
   let checkedInternalLinks = 0;
   let deadLinks = 0;
   let redirectHits = 0;
+  let ledgerTitleHits = 0;
 
   for (const hf of htmlFiles) {
     const html = fs.readFileSync(hf, 'utf8');
     const rel = path.relative(ROOT_DIR, hf);
+
+    const titleHit = /<title>([\s\S]*?)<\/title>/i.exec(html);
+    const h1Hit = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html);
+    const titleAndH1 = `${titleHit?.[1] ?? ''} ${h1Hit?.[1] ?? ''}`;
+    for (const badTerm of BANNED_LEDGER_TITLE_TERMS) {
+      if (titleAndH1.includes(badTerm)) {
+        ledgerTitleHits += 1;
+        fail('LEDGER_TITLE', `${rel} 标题/H1 仍包含生硬台账词: ${badTerm}`);
+      }
+    }
 
     if (/<meta\b[^>]*http-equiv\s*=\s*["']refresh["']/i.test(html)) {
       redirectHits += 1;
@@ -470,13 +520,22 @@ function main() {
     process.exit(1);
   }
 
+  const top8Summary = evaluated
+    .slice(0, 8)
+    .map((m) => `#${m.effective_rank}${m.brand.name}`)
+    .join(' ');
+  const restSummary = evaluated
+    .slice(8)
+    .map((m) => `#${m.effective_rank}${m.brand.name}`)
+    .join(' ');
+
   console.log('\n[SEO-GATE ALL CHECKS PASSED]');
   console.log(` - [a] 唯一网站地图: sitemap.xml (共 ${sitemapLocs.size} 条 URL，含全部 18 篇文章及全库路由；分片地图=0)`);
   console.log(` - [b] 零子域名与年份: 统一主域=${apexOrigin} | 子域名命中=${subdomainHits} | 旧年份(${LEGACY_YEAR_STR})=${legacyYearHits}`);
   console.log(` - [c] 零中转跳转: /go/与_redirects与meta-refresh=${redirectHits}`);
   console.log(` - [d] 推广直链保真: 通过 AffiliateLink.astro 校验 ${verifiedAffiliateAnchors} 处外链 (100% 原始 URL 与安全 rel)`);
-  console.log(` - [e] 固定榜单排位: 1~8 固定顺位及全部 6 维榜单/8 专题 huanqiuti=#1 校验通过`);
-  console.log(` - [f] 18篇干货与死链: 18 篇累计纯汉字=${totalArticleHanzi} | 代码词=${codeWordHits} | 占位符=${placeholderHits} | 内链核验=${checkedInternalLinks}条 (死链=${deadLinks})`);
+  console.log(` - [e] 排名校验通过: 1~8名=${top8Summary} | 光年梯=#${gntItem.effective_rank} | 9名起=${restSummary}`);
+  console.log(` - [f] 18篇干货与清理: 18 篇累计纯汉字=${totalArticleHanzi} | 台账抬头词=${ledgerTitleHits} | 代码词=${codeWordHits} | 占位符=${placeholderHits} | 内链核验=${checkedInternalLinks}条 (死链=${deadLinks})`);
 }
 
 main();

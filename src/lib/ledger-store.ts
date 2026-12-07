@@ -53,10 +53,7 @@ export const evaluatedCatalog = buildEvaluatedCatalog(
 
 export const featuredSixProviders = evaluatedCatalog
   .filter((item) => item.brand.featured)
-  .sort(
-    (a, b) =>
-      (a.brand.featured_order ?? 99) - (b.brand.featured_order ?? 99),
-  );
+  .sort((a, b) => a.effective_rank - b.effective_rank);
 
 export const topBenchmarkProvider = evaluatedCatalog[0];
 

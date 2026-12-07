@@ -44,12 +44,12 @@ const currentPath = Astro.url.pathname;
 const topCommandNav = [
   { label: ledgerSite.ui_meta.nav_home_label, href: '/' },
   { label: '六维榜单', href: '/ranking/' },
-  { label: '全库档案', href: '/providers/' },
+  { label: '精选机场', href: '/providers/' },
   { label: '1v1 对比', href: '/compare/' },
-  { label: '场景选型', href: '/recommend/' },
-  { label: '三梯队墙', href: '/tier-list/' },
-  { label: '统计分布', href: '/database/' },
-  { label: '指南教程', href: '/guides/' },
+  { label: '场景推荐', href: '/recommend/' },
+  { label: '三梯队榜', href: '/tier-list/' },
+  { label: '价格统计', href: '/database/' },
+  { label: '选型指南', href: '/guides/' },
   { label: '客户端库', href: '/clients/' },
   { label: '排障手册', href: '/issues/' },
   { label: '站内检索', href: '/search/' },
@@ -106,9 +106,6 @@ const topCommandNav = [
               {ledgerSite.site_name}
             </span>
           </a>
-          <span class="hidden rounded border border-white/15 bg-white/5 px-2 py-0.5 text-[11px] font-semibold text-slate-300 xl:inline-flex whitespace-nowrap">
-            {ledgerSite.data_updated_at} 更新
-          </span>
         </div>
 
         <nav
@@ -181,7 +178,7 @@ const topCommandNav = [
       <slot />
     </main>
 
-    <!-- 深曜炭黑三栏对称台账页脚 -->
+    <!-- 深曜炭黑三栏对称页脚 -->
     <footer class="mt-12 border-t-4 border-[#7A1E3D] bg-[#1A1D23] text-slate-300">
       <div class="mx-auto max-w-[1320px] px-4 py-10 sm:px-6">
         <div class="grid gap-8 md:grid-cols-3">
@@ -195,7 +192,7 @@ const topCommandNav = [
               </span>
             </div>
             <p class="text-xs leading-relaxed text-slate-400">
-              {ledgerSite.site_tagline}。当前静态编译核验共收录 {ledgerStats.total_brands} 家服务商、{ledgerStats.total_plans} 档透明套餐，数据统一口径：{ledgerSite.data_updated_at}。
+              {ledgerSite.site_tagline}。目前已收录 {ledgerStats.total_brands} 家主流机场与 {ledgerStats.total_plans} 档透明套餐，数据更新于 {ledgerSite.data_updated_at}。
             </p>
             <div class="flex flex-wrap gap-2 pt-1">
               <a
@@ -215,32 +212,32 @@ const topCommandNav = [
 
           <div class="space-y-2.5">
             <div class="text-xs font-bold tracking-wide text-white whitespace-nowrap">
-              核心榜单与档案矩阵
+              核心榜单与机场评测
             </div>
             <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
               <a href="/" class="text-[#F3C8D6] font-semibold whitespace-nowrap hover:text-white">
                 {ledgerSite.ui_meta.nav_home_label}
               </a>
-              <a href="/ranking/" class="whitespace-nowrap hover:text-white">六维量化榜单</a>
-              <a href="/providers/" class="whitespace-nowrap hover:text-white">全库 20 家档案</a>
+              <a href="/ranking/" class="whitespace-nowrap hover:text-white">六维机场榜单</a>
+              <a href="/providers/" class="whitespace-nowrap hover:text-white">20 家精选机场</a>
               <a href="/compare/" class="whitespace-nowrap hover:text-white">1v1 同档位对比</a>
-              <a href="/tier-list/" class="whitespace-nowrap hover:text-white">三梯队稳健矩阵</a>
-              <a href="/database/" class="whitespace-nowrap hover:text-white">定价统计分布库</a>
+              <a href="/tier-list/" class="whitespace-nowrap hover:text-white">三梯队稳健榜</a>
+              <a href="/database/" class="whitespace-nowrap hover:text-white">价格与带宽统计</a>
             </div>
           </div>
 
           <div class="space-y-2.5">
             <div class="text-xs font-bold tracking-wide text-white whitespace-nowrap">
-              选型专题与合规口径
+              专题推荐与评测说明
             </div>
             <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
-              <a href="/recommend/" class="whitespace-nowrap hover:text-white">八大场景专题</a>
+              <a href="/recommend/" class="whitespace-nowrap hover:text-white">八大场景推荐</a>
               <a href="/guides/" class="whitespace-nowrap hover:text-white">深度选型教程</a>
               <a href="/clients/" class="whitespace-nowrap hover:text-white">客户端适配手册</a>
-              <a href="/issues/" class="whitespace-nowrap hover:text-white">常见排障清单</a>
-              <a href="/methodology/" class="whitespace-nowrap hover:text-white">评分计算模型</a>
+              <a href="/issues/" class="whitespace-nowrap hover:text-white">常见排障指南</a>
+              <a href="/methodology/" class="whitespace-nowrap hover:text-white">评测打分模型</a>
               <a href="/changelog/" class="whitespace-nowrap hover:text-white">2027 更新日志</a>
-              <a href="/about/" class="whitespace-nowrap hover:text-white">关于与口径</a>
+              <a href="/about/" class="whitespace-nowrap hover:text-white">关于本站</a>
               <a href="/disclaimer/" class="whitespace-nowrap hover:text-white">免责与合作声明</a>
             </div>
           </div>

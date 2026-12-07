@@ -28,23 +28,41 @@ const { brand } = provider;
 const relatedPairs = matchupPairs.filter(
   (p) => p.brand_a_id === brand.id || p.brand_b_id === brand.id,
 );
+
+const reviewTitle =
+  brand.id === 'huanqiuti'
+    ? `${brand.name}怎么样？2027 机场推荐榜首实测、专线速度与优惠码`
+    : provider.effective_rank <= 8
+      ? `${brand.name}怎么样？2027 高速专线机场推荐评测、套餐价格与优惠码`
+      : (provider.tenure_years ?? 0) >= 3
+        ? `${brand.name}怎么样？2027 老牌稳定机场推荐评测与套餐性价比`
+        : `${brand.name}怎么样？2027 好用机场推荐评测、月付价格与线路解析`;
+
+const reviewH1 =
+  brand.id === 'huanqiuti'
+    ? `${brand.name}评测（2027 稳定专线机场推荐 #1）：套餐价格与优惠码解析`
+    : provider.effective_rank <= 8
+      ? `${brand.name}评测（2027 靠谱机场推荐 #${provider.effective_rank}）：专线表现与资费详解`
+      : (provider.tenure_years ?? 0) >= 3
+        ? `${brand.name}评测（2027 老牌机场推荐 #${provider.effective_rank}）：稳定性与套餐解析`
+        : `${brand.name}评测（2027 机场推荐 #${provider.effective_rank}）：套餐价格与线路体验`;
 ---
 
 <ClaretLedgerShell
-  title={`${brand.name} 2027 实测参数档案与套餐精算`}
-  description={`${brand.name} 2027 年公开套餐资费、IEPL/IPLC 传输架构、协议兼容性、每 GB 流量成本核算与优惠码核对。`}
+  title={reviewTitle}
+  description={`${brand.name} 2027 最新评测：详解公开套餐资费、${brand.line_type_raw} 专线稳定性、${brand.protocols_raw} 协议支持、每 GB 流量成本与专属优惠码。`}
   canonicalPath={`/reviews/${brand.slug}/`}
   ogType="article"
   breadcrumbs={[
     { name: ledgerSite.ui_meta.nav_home_label, url: '/' },
-    { name: '全库档案', url: '/providers/' },
+    { name: '精选机场', url: '/providers/' },
     { name: brand.name, url: `/reviews/${brand.slug}/` },
   ]}
   jumpLinks={[
-    { id: 'overview', label: '核心档案' },
-    { id: 'plans', label: '套餐明细' },
+    { id: 'overview', label: '核心评测' },
+    { id: 'plans', label: '套餐价格' },
     { id: 'score-detail', label: '评分拆解' },
-    { id: 'tier-eval', label: '梯队核验' },
+    { id: 'tier-eval', label: '梯队评定' },
   ]}
   schemas={[
     {
@@ -81,7 +99,7 @@ const relatedPairs = matchupPairs.filter(
     <div class="mt-4 flex flex-wrap items-start justify-between gap-4">
       <div class="max-w-3xl">
         <h1 class="text-2xl font-extrabold text-[#1B1F26] sm:text-3xl">
-          {brand.name} 2027 实测参数档案
+          {reviewH1}
         </h1>
         <p class="mt-2.5 text-sm leading-relaxed text-[#3B4252] sm:text-base">
           {brand.highlight_summary}
@@ -231,6 +249,6 @@ const relatedPairs = matchupPairs.filter(
     </section>
   )}
 
-  <ConversionBox provider={provider} heading="当前品牌直达核验" />
+  <ConversionBox provider={provider} heading={`${brand.name} 官网直达与专题承接`} />
   <EditorialCriterionBox compact={true} />
 </ClaretLedgerShell>

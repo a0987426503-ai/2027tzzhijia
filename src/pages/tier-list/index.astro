@@ -22,7 +22,7 @@ const tierGroups = [
   {
     key: 'high',
     title: '第三梯队 · 官网核验组',
-    desc: '新近上线或部分参数依赖官网面板实时披露的服务商，优先短期试用核验。',
+    desc: '新近上线或部分方案由官网面板实时更新的服务商，建议先选择短周期月付试用体验。',
     badgeCls: 'bg-[#FDF2F5] text-[#7A1E3D] border-[#F3C8D6]',
     items: evaluatedCatalog.filter((e) => e.risk.level === 'high'),
   },
@@ -30,20 +30,20 @@ const tierGroups = [
 ---
 
 <ClaretLedgerShell
-  title="2027 稳健梯队全景墙"
-  description="按运营资历、专线底座与套餐透明度将全库 20 家服务商划分为三大稳健梯队。"
+  title="2027 靠谱机场推荐三梯队榜单：按稳定性与资历分层盘点"
+  description="依据连续运营年限、专线传输底座与套餐透明度，将 20 家主流机场划分为三大稳健梯队，助您按偏好挑选靠谱机场。"
   canonicalPath="/tier-list/"
   breadcrumbs={[
     { name: ledgerSite.ui_meta.nav_home_label, url: '/' },
-    { name: '三梯队墙', url: '/tier-list/' },
+    { name: '三梯队榜', url: '/tier-list/' },
   ]}
 >
   <section class="rounded-xl border border-[#DAD6CC] bg-white p-6">
     <span class="inline-flex items-center rounded bg-[#1A1D23] px-2.5 py-0.5 text-xs font-bold text-white whitespace-nowrap">
-      稳健梯度矩阵
+      稳健梯队排行
     </span>
     <h1 class="mt-3 text-2xl font-extrabold text-[#1B1F26] sm:text-3xl">
-      2027 服务商三梯队分布全景墙
+      2027 靠谱机场推荐：三梯队稳健分布全景
     </h1>
     <p class="mt-2 text-sm text-[#3B4252]">
       依据运营起始年份、传输底座分类与套餐梯度完整度自动分档，便于按稳健偏好快速定位。
@@ -86,7 +86,7 @@ const tierGroups = [
                     href={`/reviews/${item.brand.slug}/`}
                     class="text-xs font-semibold text-[#3D5A80] whitespace-nowrap hover:underline"
                   >
-                    参数档案
+                    查看评测
                   </a>
                   <AffiliateLink
                     href={item.brand.affiliate_url}

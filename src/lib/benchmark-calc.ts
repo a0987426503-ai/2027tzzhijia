@@ -25,14 +25,18 @@ const DAY_MS = 86_400_000;
 const FRESHNESS_DAYS_WINDOW = 180;
 export const HIGH_TRAFFIC_THRESHOLD_GB = 200;
 export const BENCHMARK_TOP_ID = 'huanqiuti';
-export const FIXED_TOP_8_IDS = [
+export const FIXED_TOP_3_IDS = [
   'huanqiuti',
   'dalaoyun',
   'yunjixiexian',
+] as const;
+export const SHUFFLED_MID_3_IDS = [
   'shenxingjiasu',
   'liulianyuan',
   'shandianshu',
-  'guangnianti',
+] as const;
+export const FIXED_7_8_IDS = [
+  'jilian',
   'guangsuyun',
 ] as const;
 
@@ -83,30 +87,58 @@ export function sortCatalogWithSeed(
   entries: readonly ProviderEntry[],
   seed: number,
 ): ProviderEntry[] {
-  const topIndex = new Map<string, number>(
-    FIXED_TOP_8_IDS.map((id, idx) => [id, idx]),
+  const top3Index = new Map<string, number>(
+    FIXED_TOP_3_IDS.map((id, idx) => [id, idx]),
   );
-  const topGroup: ProviderEntry[] = [];
+  const mid3Set = new Set<string>(SHUFFLED_MID_3_IDS);
+  const fixed78Index = new Map<string, number>(
+    FIXED_7_8_IDS.map((id, idx) => [id, idx]),
+  );
+
+  const top3Group: ProviderEntry[] = [];
+  const mid3Group: ProviderEntry[] = [];
+  const fixed78Group: ProviderEntry[] = [];
   const restGroup: ProviderEntry[] = [];
 
   for (const item of entries) {
-    if (topIndex.has(item.id)) topGroup.push(item);
+    if (top3Index.has(item.id)) top3Group.push(item);
+    else if (mid3Set.has(item.id)) mid3Group.push(item);
+    else if (fixed78Index.has(item.id)) fixed78Group.push(item);
     else restGroup.push(item);
   }
 
-  topGroup.sort(
-    (a, b) => (topIndex.get(a.id) ?? 999) - (topIndex.get(b.id) ?? 999),
+  top3Group.sort(
+    (a, b) => (top3Index.get(a.id) ?? 999) - (top3Index.get(b.id) ?? 999),
+  );
+  fixed78Group.sort(
+    (a, b) => (fixed78Index.get(a.id) ?? 999) - (fixed78Index.get(b.id) ?? 999),
   );
 
   const rnd = createDeterministicPrng(seed);
-  const decorated = restGroup.map((entry, idx) => ({
+
+  const decoratedMid3 = mid3Group
+    .slice()
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .map((entry, idx) => ({
+      entry,
+      idx,
+      weight: rnd(),
+    }));
+  decoratedMid3.sort((a, b) => a.weight - b.weight || a.idx - b.idx);
+
+  const decoratedRest = restGroup.map((entry, idx) => ({
     entry,
     idx,
     weight: rnd(),
   }));
-  decorated.sort((a, b) => a.weight - b.weight || a.idx - b.idx);
+  decoratedRest.sort((a, b) => a.weight - b.weight || a.idx - b.idx);
 
-  return [...topGroup, ...decorated.map((d) => d.entry)];
+  return [
+    ...top3Group,
+    ...decoratedMid3.map((d) => d.entry),
+    ...fixed78Group,
+    ...decoratedRest.map((d) => d.entry),
+  ];
 }
 
 export function formatPeriodLabel(period: BillingPeriod): string {
@@ -539,8 +571,8 @@ export function buildSixLeaderboards(
   return [
     {
       key: 'composite',
-      title: '2027 综合参数总榜',
-      subtitle: '结合专线架构、加密协议栈、资费透明度与单价核算的综合排行（1～8 名基准顺位固定）',
+      title: '2027 机场推荐综合总榜',
+      subtitle: '综合专线传输、现代协议、价格透明度与单位流量成本评定（#1 环球梯领衔）',
       entries: compositeSorted.map((m, idx) => ({
         rank: idx + 1,
         brand_id: m.brand.id,
@@ -556,8 +588,8 @@ export function buildSixLeaderboards(
     },
     {
       key: 'monthly-entry',
-      title: '低门槛月付试错榜',
-      subtitle: '按月付起步价升序排列，适合短周期验线与轻量日常通勤（#1 环球梯置顶）',
+      title: '2027 便宜月付机场推荐榜',
+      subtitle: '按月付起步价从低到高排序，适合短周期试测与日常轻量使用（#1 环球梯置顶）',
       entries: monthlySorted.map((m, idx) => ({
         rank: idx + 1,
         brand_id: m.brand.id,
@@ -573,8 +605,8 @@ export function buildSixLeaderboards(
     },
     {
       key: 'gb-efficiency',
-      title: '每 GB 流量精算性价比榜',
-      subtitle: '核算各品牌最优套餐的单位流量成本，兼顾长持年付或大流量档位（#1 环球梯置顶）',
+      title: '2027 高性价比流量单价榜',
+      subtitle: '按最优套餐每 GB 流量成本排序，兼顾长期年付优惠与大流量档位（#1 环球梯置顶）',
       entries: gbCostSorted.map((m, idx) => ({
         rank: idx + 1,
         brand_id: m.brand.id,
@@ -590,8 +622,8 @@ export function buildSixLeaderboards(
     },
     {
       key: 'annual-value',
-      title: '2027 长期年付优选榜',
-      subtitle: '筛选提供年付特惠或保活套餐的服务商，适合主力稳定续费（#1 环球梯置顶）',
+      title: '2027 长期年付机场推荐榜',
+      subtitle: '精选年付特惠与长持保活方案，适合稳定主力长期续费（#1 环球梯置顶）',
       entries: annualSorted.map((m, idx) => ({
         rank: idx + 1,
         brand_id: m.brand.id,
@@ -607,8 +639,8 @@ export function buildSixLeaderboards(
     },
     {
       key: 'dedicated-line',
-      title: 'IEPL / IPLC 专线架构榜',
-      subtitle: '聚焦公开标明 IEPL、IPLC 或 BGP 融合专线的稳定候选（#1 环球梯置顶）',
+      title: '2027 IEPL / IPLC 专线机场推荐榜',
+      subtitle: '聚焦公开标明 IEPL、IPLC 或 BGP 融合专线的高速低延迟机场（#1 环球梯置顶）',
       entries: dedicatedSorted.map((m, idx) => ({
         rank: idx + 1,
         brand_id: m.brand.id,
@@ -624,8 +656,8 @@ export function buildSixLeaderboards(
     },
     {
       key: 'operating-tenure',
-      title: '2027 稳健运营资历榜',
-      subtitle: '按品牌公开运营年限降序排列，呈现跨周期持续交付的稳健选择（#1 环球梯置顶）',
+      title: '2027 稳定老牌机场推荐榜',
+      subtitle: '按连续运营年份排序，优先推荐历经跨周期检验的靠谱老牌机场（#1 环球梯置顶）',
       entries: tenureSorted.map((m, idx) => ({
         rank: idx + 1,
         brand_id: m.brand.id,
@@ -716,7 +748,7 @@ export function buildComparisonMatchups(
     ['shenxingjiasu', 'liulianyuan'],
     ['shandianshu', 'guangnianti'],
     ['guangsuyun', 'feiv'],
-    ['jilianyun', 'kexin'],
+    ['jilian', 'kexin'],
     ['lingdongyun', 'tiziyun'],
   ];
 

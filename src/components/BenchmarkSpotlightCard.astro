@@ -8,7 +8,7 @@ interface Props {
   label?: string;
 }
 
-const { provider, label = '2027 首席基准推荐' } = Astro.props;
+const { provider, label = '2027 首席机场推荐' } = Astro.props;
 const { brand } = provider;
 ---
 
@@ -87,7 +87,7 @@ const { brand } = provider;
           href={`/reviews/${brand.slug}/`}
           class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-white/20"
         >
-          核验档案详情
+          查看评测详情
         </a>
       </div>
     </div>

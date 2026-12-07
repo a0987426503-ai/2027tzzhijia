@@ -125,7 +125,7 @@ const navDoc = `<!doctype html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027跨境梯测录 — 离线预览全站导航 (${pageCount} 页)</title>
+  <title>2027梯子之家 — 离线预览全站导航 (${pageCount} 页)</title>
   <style>
     body { margin:0; font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F6F2; color:#1B1F26; padding:24px; }
     .wrap { max-width:1080px; margin:0 auto; background:#fff; border:1px solid #DAD6CC; border-radius:12px; padding:24px; }
@@ -138,7 +138,7 @@ const navDoc = `<!doctype html>
 </head>
 <body>
   <div class="wrap">
-    <h1>2027跨境梯测录 · 离线全站预览导航（共 ${pageCount} 页）</h1>
+    <h1>2027梯子之家 · 离线全站预览导航（共 ${pageCount} 页）</h1>
     <p style="color:#5D6678;font-size:13px;">直接点击下方任意链接即可本地离线浏览；若需体验站内全文检索（/search/），建议双击根目录 <code>打开本地预览.bat</code>。</p>
     <div class="bar">
       <a class="btn" href="离线预览-首页.html">打开离线首页预览</a>

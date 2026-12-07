@@ -11,7 +11,7 @@ export function GET() {
   const docs = [
     ...evaluatedCatalog.map((item) => ({
       type: 'provider',
-      title: `#${item.effective_rank} ${item.brand.name} 2027 实测参数档案`,
+      title: `#${item.effective_rank} ${item.brand.name} 2027 机场评测与套餐解析`,
       url: `/reviews/${item.brand.slug}/`,
       summary: item.brand.highlight_summary,
       tags: [item.brand.line_type_raw, ...item.brand.protocols, item.risk.short_label],
