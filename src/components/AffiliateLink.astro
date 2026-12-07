@@ -1,0 +1,20 @@
+---
+interface Props {
+  href: string;
+  label?: string;
+  className?: string;
+  title?: string;
+}
+
+const { href, label, className = '', title } = Astro.props;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="nofollow sponsored noopener noreferrer"
+  title={title}
+  class={`whitespace-nowrap ${className}`.trim()}
+>
+  <slot>{label}</slot>
+</a>

@@ -1,0 +1,149 @@
+---
+import ClaretLedgerShell from '../../layouts/ClaretLedgerShell.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import { formatMoney, formatUnitGb } from '../../lib/benchmark-calc.ts';
+import {
+  getProviderById,
+  ledgerSite,
+  matchupPairs,
+} from '../../lib/ledger-store.ts';
+import type { EvaluatedProvider, MatchupPair } from '../../types/ledger.ts';
+
+export function getStaticPaths() {
+  return matchupPairs
+    .map((m) => {
+      const a = getProviderById(m.brand_a_id);
+      const b = getProviderById(m.brand_b_id);
+      if (!a || !b) return null;
+      return {
+        params: { pair: m.pair },
+        props: { matchup: m, brandA: a, brandB: b },
+      };
+    })
+    .filter(Boolean);
+}
+
+interface Props {
+  matchup: MatchupPair;
+  brandA: EvaluatedProvider;
+  brandB: EvaluatedProvider;
+}
+
+const { matchup, brandA, brandB } = Astro.props;
+
+const rows = [
+  {
+    metric: '全库综合评分',
+    a: `${brandA.score.total} 分 (#${brandA.effective_rank})`,
+    b: `${brandB.score.total} 分 (#${brandB.effective_rank})`,
+  },
+  {
+    metric: '稳健梯队归属',
+    a: brandA.risk.label,
+    b: brandB.risk.label,
+  },
+  {
+    metric: '传输链路架构',
+    a: brandA.brand.line_type_raw,
+    b: brandB.brand.line_type_raw,
+  },
+  {
+    metric: '加密协议栈',
+    a: brandA.brand.protocols_raw,
+    b: brandB.brand.protocols_raw,
+  },
+  {
+    metric: '月付起步门槛',
+    a: formatMoney(brandA.brand.min_monthly_price),
+    b: formatMoney(brandB.brand.min_monthly_price),
+  },
+  {
+    metric: '最优每 GB 单价',
+    a: formatUnitGb(brandA.best_price_per_gb),
+    b: formatUnitGb(brandB.best_price_per_gb),
+  },
+  {
+    metric: '年付代表方案',
+    a: brandA.cheapest_annual ? `${brandA.cheapest_annual.name} (${formatMoney(brandA.cheapest_annual.price)})` : '按月灵活订阅',
+    b: brandB.cheapest_annual ? `${brandB.cheapest_annual.name} (${formatMoney(brandB.cheapest_annual.price)})` : '按月灵活订阅',
+  },
+  {
+    metric: '专属优惠码',
+    a: brandA.brand.promo_code ?? '无需填码',
+    b: brandB.brand.promo_code ?? '无需填码',
+  },
+];
+---
+
+<ClaretLedgerShell
+  title={`${matchup.title} 2027 详细对比`}
+  description={`${brandA.brand.name} 与 ${brandB.brand.name} 2027 年在专线架构、月付价格、年付折扣与协议栈方面的客观参数对比。`}
+  canonicalPath={`/compare/${matchup.pair}/`}
+  breadcrumbs={[
+    { name: ledgerSite.ui_meta.nav_home_label, url: '/' },
+    { name: '1v1 对比', url: '/compare/' },
+    { name: matchup.title, url: `/compare/${matchup.pair}/` },
+  ]}
+>
+  <section class="rounded-xl border border-[#DAD6CC] bg-white p-6">
+    <span class="inline-flex items-center rounded bg-[#7A1E3D] px-2.5 py-0.5 text-xs font-bold text-white whitespace-nowrap">
+      1v1 规格比对
+    </span>
+    <h1 class="mt-3 text-2xl font-extrabold text-[#1B1F26] sm:text-3xl">
+      {brandA.brand.name} vs {brandB.brand.name}：2027 参数实测对照
+    </h1>
+
+    <div class="ledger-table-wrap mt-5 rounded-lg border border-[#DAD6CC]">
+      <table class="min-w-[640px] text-left text-xs sm:text-sm">
+        <thead class="bg-[#EAE8E1] font-bold text-[#1B1F26]">
+          <tr>
+            <th class="px-4 py-3 whitespace-nowrap">核对维度</th>
+            <th class="px-4 py-3 whitespace-nowrap">{brandA.brand.name}</th>
+            <th class="px-4 py-3 whitespace-nowrap">{brandB.brand.name}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#EAE8E1] bg-white">
+          {rows.map((r) => (
+            <tr class="hover:bg-[#F7F6F2]">
+              <td class="px-4 py-3 font-bold text-[#1B1F26] whitespace-nowrap">{r.metric}</td>
+              <td class="px-4 py-3 text-[#3B4252]">{r.a}</td>
+              <td class="px-4 py-3 text-[#3B4252]">{r.b}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      {[brandA, brandB].map((p) => (
+        <div class="rounded-xl border border-[#DAD6CC] bg-[#F7F6F2] p-5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-extrabold text-[#1B1F26]">
+              #{p.effective_rank} {p.brand.name}
+            </h2>
+            <span class="font-mono text-xs font-bold text-[#7A1E3D] whitespace-nowrap">
+              {p.score.total} 分
+            </span>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-[#3B4252]">
+            {p.brand.highlight_summary}
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <a
+              href={`/reviews/${p.brand.slug}/`}
+              class="rounded-md border border-[#DAD6CC] bg-white px-3 py-1.5 text-xs font-semibold text-[#1B1F26] whitespace-nowrap hover:border-[#7A1E3D]"
+            >
+              查看完整档案
+            </a>
+            <AffiliateLink
+              href={p.brand.affiliate_url}
+              className="rounded-md bg-[#7A1E3D] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#5A132B]"
+            >
+              直达官网
+            </AffiliateLink>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</ClaretLedgerShell>

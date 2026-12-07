@@ -1,0 +1,107 @@
+---
+import ClaretLedgerShell from '../../layouts/ClaretLedgerShell.astro';
+import BenchmarkSpotlightCard from '../../components/BenchmarkSpotlightCard.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import {
+  ledgerSite,
+  sixLeaderboards,
+  topBenchmarkProvider,
+} from '../../lib/ledger-store.ts';
+---
+
+<ClaretLedgerShell
+  title="2027 六维量化榜单矩阵"
+  description="2027 跨境梯测录六大独立维度排行榜：综合参数总榜、低门槛月付、每 GB 成本、长期年付、IEPL/IPLC 专线与不限时按量备用榜。"
+  canonicalPath="/ranking/"
+  breadcrumbs={[
+    { name: ledgerSite.ui_meta.nav_home_label, url: '/' },
+    { name: '六维榜单', url: '/ranking/' },
+  ]}
+  jumpLinks={sixLeaderboards.map((b) => ({ id: `board-${b.key}`, label: b.title }))}
+>
+  <section class="rounded-xl border border-[#DAD6CC] bg-white p-6">
+    <span class="inline-flex items-center rounded bg-[#7A1E3D] px-2.5 py-0.5 text-xs font-bold text-white whitespace-nowrap">
+      六维量化榜单矩阵
+    </span>
+    <h1 class="mt-3 text-2xl font-extrabold text-[#1B1F26] sm:text-3xl">
+      2027 六维机场梯子榜单：按指标拆解排位
+    </h1>
+    <p class="mt-2 text-sm text-[#3B4252]">
+      依据 {ledgerSite.data_updated_at} 统一核验口径，将全库品牌按综合分、月付门槛、每 GB 单价、年付性价比、专线架构与不限时备用包六个维度分别列榜。
+    </p>
+  </section>
+
+  <BenchmarkSpotlightCard provider={topBenchmarkProvider} label="六维榜单全维度基准 #1" />
+
+  {sixLeaderboards.map((board) => (
+    <section id={`board-${board.key}`} class="scroll-mt-20 rounded-xl border border-[#DAD6CC] bg-white p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE8E1] pb-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-[#1B1F26]">{board.title}</h2>
+          <p class="mt-1 text-xs text-[#5D6678]">{board.subtitle}</p>
+        </div>
+        <span class="rounded border border-[#DAD6CC] bg-[#F7F6F2] px-2.5 py-1 text-xs font-bold text-[#3B4252] whitespace-nowrap">
+          共 {board.entries.length} 家入榜
+        </span>
+      </div>
+
+      <div class="ledger-table-wrap mt-4 rounded-lg border border-[#DAD6CC]">
+        <table class="min-w-[720px] text-left text-xs">
+          <thead class="bg-[#EAE8E1] font-bold text-[#1B1F26]">
+            <tr>
+              <th class="px-4 py-3 whitespace-nowrap">名次</th>
+              <th class="px-4 py-3 whitespace-nowrap">品牌名称</th>
+              <th class="px-4 py-3 whitespace-nowrap">关键指标</th>
+              <th class="px-4 py-3 whitespace-nowrap">梯队归属</th>
+              <th class="px-4 py-3 whitespace-nowrap">备注说明</th>
+              <th class="px-4 py-3 whitespace-nowrap">优惠码</th>
+              <th class="px-4 py-3 text-right whitespace-nowrap">操作</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#EAE8E1] bg-white">
+            {board.entries.map((row) => (
+              <tr class="hover:bg-[#F7F6F2]">
+                <td class="px-4 py-3 font-mono font-extrabold text-[#7A1E3D] whitespace-nowrap">
+                  #{row.rank}
+                </td>
+                <td class="px-4 py-3 font-bold text-[#1B1F26] whitespace-nowrap">
+                  <a href={`/reviews/${row.brand_slug}/`} class="hover:text-[#7A1E3D]">
+                    {row.brand_name}
+                  </a>
+                </td>
+                <td class="px-4 py-3 font-mono font-bold text-[#1B1F26] tabular-nums whitespace-nowrap">
+                  {row.value} {row.unit}
+                </td>
+                <td class="px-4 py-3 whitespace-nowrap">
+                  <span class="inline-flex items-center rounded bg-[#F7F6F2] px-2 py-0.5 font-semibold text-[#3B4252] whitespace-nowrap">
+                    {row.tier_label}
+                  </span>
+                </td>
+                <td class="px-4 py-3 text-[#3B4252]">{row.note}</td>
+                <td class="px-4 py-3 font-mono font-semibold text-[#7A1E3D] whitespace-nowrap">
+                  {row.promo_code ?? '无需填码'}
+                </td>
+                <td class="px-4 py-3 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-2">
+                    <a
+                      href={`/reviews/${row.brand_slug}/`}
+                      class="rounded border border-[#DAD6CC] bg-[#F7F6F2] px-2.5 py-1 font-semibold text-[#1B1F26] whitespace-nowrap hover:border-[#7A1E3D]"
+                    >
+                      档案
+                    </a>
+                    <AffiliateLink
+                      href={row.affiliate_url}
+                      className="rounded bg-[#7A1E3D] px-2.5 py-1 font-bold text-white hover:bg-[#5A132B]"
+                    >
+                      官网
+                    </AffiliateLink>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+</ClaretLedgerShell>

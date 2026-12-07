@@ -1,0 +1,120 @@
+---
+import AffiliateLink from './AffiliateLink.astro';
+import { formatMoney, formatUnitGb } from '../lib/benchmark-calc.ts';
+import type { EvaluatedProvider } from '../types/ledger.ts';
+
+interface Props {
+  provider: EvaluatedProvider;
+  heading?: string;
+  compact?: boolean;
+}
+
+const {
+  provider,
+  heading = '延伸选型核对与直达入口',
+  compact = false,
+} = Astro.props;
+const { brand } = provider;
+---
+
+<section
+  aria-label={heading}
+  class={`rounded-xl border-2 border-[#7A1E3D]/25 bg-white shadow-xs ${
+    compact ? 'p-4' : 'p-5 sm:p-6'
+  }`}
+>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <span class="inline-flex items-center rounded bg-[#FDF2F5] px-2.5 py-0.5 text-xs font-bold text-[#7A1E3D] whitespace-nowrap">
+        {heading}
+      </span>
+      <h3 class="mt-1.5 text-lg font-extrabold text-[#1B1F26]">
+        #{provider.effective_rank} {brand.name}
+        <span class="ml-2 text-sm font-semibold text-[#3D5A80] whitespace-nowrap">
+          综合评分 {provider.score.total} 分
+        </span>
+      </h3>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      {brand.promo_code && (
+        <span class="inline-flex items-center gap-1.5 rounded-md border border-[#F3C8D6] bg-[#FDF2F5] px-3 py-1.5 text-xs font-semibold text-[#7A1E3D] whitespace-nowrap">
+          优惠码 <code class="font-mono font-bold">{brand.promo_code}</code>
+        </span>
+      )}
+      <AffiliateLink
+        href={brand.affiliate_url}
+        className="inline-flex items-center justify-center rounded-md bg-[#7A1E3D] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#5A132B]"
+      >
+        前往 {brand.name} 官网
+      </AffiliateLink>
+      <a
+        href={`/reviews/${brand.slug}/`}
+        class="inline-flex items-center justify-center rounded-md border border-[#DAD6CC] bg-[#F7F6F2] px-3.5 py-2 text-xs font-semibold text-[#1B1F26] whitespace-nowrap transition-colors hover:border-[#7A1E3D] hover:text-[#7A1E3D]"
+      >
+        查看完整档案
+      </a>
+    </div>
+  </div>
+
+  <div class="mt-4 grid grid-cols-2 gap-3 border-t border-[#EAE8E1] pt-4 sm:grid-cols-4">
+    <div class="rounded-lg bg-[#F7F6F2] px-3 py-2">
+      <div class="text-xs text-[#5D6678] whitespace-nowrap">月付起步</div>
+      <div class="mt-0.5 text-sm font-bold text-[#1B1F26] tabular-nums whitespace-nowrap">
+        {formatMoney(brand.min_monthly_price)}
+      </div>
+    </div>
+    <div class="rounded-lg bg-[#F7F6F2] px-3 py-2">
+      <div class="text-xs text-[#5D6678] whitespace-nowrap">最优流量成本</div>
+      <div class="mt-0.5 text-sm font-bold text-[#1B1F26] tabular-nums whitespace-nowrap">
+        {formatUnitGb(provider.best_price_per_gb)}
+      </div>
+    </div>
+    <div class="rounded-lg bg-[#F7F6F2] px-3 py-2">
+      <div class="text-xs text-[#5D6678] whitespace-nowrap">传输架构</div>
+      <div class="mt-0.5 text-sm font-bold text-[#3D5A80] whitespace-nowrap">
+        {brand.line_type_raw}
+      </div>
+    </div>
+    <div class="rounded-lg bg-[#F7F6F2] px-3 py-2">
+      <div class="text-xs text-[#5D6678] whitespace-nowrap">梯度定位</div>
+      <div class="mt-0.5 text-sm font-bold text-[#1B5E3C] whitespace-nowrap">
+        {provider.risk.short_label}
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-[#EAE8E1] pt-3 text-xs">
+    <span class="font-bold text-[#5D6678] whitespace-nowrap">专题与榜单承接：</span>
+    <a
+      href="/ranking/"
+      class="rounded border border-[#DAD6CC] bg-[#F7F6F2] px-2.5 py-1 font-semibold text-[#1B1F26] whitespace-nowrap hover:border-[#7A1E3D] hover:text-[#7A1E3D]"
+    >
+      2027 六维榜单
+    </a>
+    <a
+      href="/recommend/iepl/"
+      class="rounded border border-[#DAD6CC] bg-[#F7F6F2] px-2.5 py-1 font-semibold text-[#1B1F26] whitespace-nowrap hover:border-[#7A1E3D] hover:text-[#7A1E3D]"
+    >
+      专线机场专题
+    </a>
+    <a
+      href="/recommend/budget/"
+      class="rounded border border-[#DAD6CC] bg-[#F7F6F2] px-2.5 py-1 font-semibold text-[#1B1F26] whitespace-nowrap hover:border-[#7A1E3D] hover:text-[#7A1E3D]"
+    >
+      便宜月付专题
+    </a>
+    <a
+      href="/recommend/annual/"
+      class="rounded border border-[#DAD6CC] bg-[#F7F6F2] px-2.5 py-1 font-semibold text-[#1B1F26] whitespace-nowrap hover:border-[#7A1E3D] hover:text-[#7A1E3D]"
+    >
+      年付性价比专题
+    </a>
+    <a
+      href="/providers/"
+      class="rounded border border-[#DAD6CC] bg-[#F7F6F2] px-2.5 py-1 font-semibold text-[#1B1F26] whitespace-nowrap hover:border-[#7A1E3D] hover:text-[#7A1E3D]"
+    >
+      全库 20 家总表
+    </a>
+  </div>
+</section>

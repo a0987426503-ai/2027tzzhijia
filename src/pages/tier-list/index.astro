@@ -1,0 +1,105 @@
+---
+import ClaretLedgerShell from '../../layouts/ClaretLedgerShell.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import { formatMoney } from '../../lib/benchmark-calc.ts';
+import { evaluatedCatalog, ledgerSite } from '../../lib/ledger-store.ts';
+
+const tierGroups = [
+  {
+    key: 'low',
+    title: '第一梯队 · 成熟稳健组',
+    desc: '运营周期较长、专线架构清晰且月付/年付多档位齐备的基准候选。',
+    badgeCls: 'bg-[#EEF7F2] text-[#1B5E3C] border-[#B7DFC8]',
+    items: evaluatedCatalog.filter((e) => e.risk.level === 'low'),
+  },
+  {
+    key: 'medium',
+    title: '第二梯队 · 新锐成长组',
+    desc: '近年上线并具备明确资费与专线定位的候选，建议先用月付检验本地晚高峰表现。',
+    badgeCls: 'bg-[#EFF4FB] text-[#264B7A] border-[#C5D8F0]',
+    items: evaluatedCatalog.filter((e) => e.risk.level === 'medium'),
+  },
+  {
+    key: 'high',
+    title: '第三梯队 · 官网核验组',
+    desc: '新近上线或部分参数依赖官网面板实时披露的服务商，优先短期试用核验。',
+    badgeCls: 'bg-[#FDF2F5] text-[#7A1E3D] border-[#F3C8D6]',
+    items: evaluatedCatalog.filter((e) => e.risk.level === 'high'),
+  },
+];
+---
+
+<ClaretLedgerShell
+  title="2027 稳健梯队全景墙"
+  description="按运营资历、专线底座与套餐透明度将全库 20 家服务商划分为三大稳健梯队。"
+  canonicalPath="/tier-list/"
+  breadcrumbs={[
+    { name: ledgerSite.ui_meta.nav_home_label, url: '/' },
+    { name: '三梯队墙', url: '/tier-list/' },
+  ]}
+>
+  <section class="rounded-xl border border-[#DAD6CC] bg-white p-6">
+    <span class="inline-flex items-center rounded bg-[#1A1D23] px-2.5 py-0.5 text-xs font-bold text-white whitespace-nowrap">
+      稳健梯度矩阵
+    </span>
+    <h1 class="mt-3 text-2xl font-extrabold text-[#1B1F26] sm:text-3xl">
+      2027 服务商三梯队分布全景墙
+    </h1>
+    <p class="mt-2 text-sm text-[#3B4252]">
+      依据运营起始年份、传输底座分类与套餐梯度完整度自动分档，便于按稳健偏好快速定位。
+    </p>
+
+    <div class="mt-6 space-y-6">
+      {tierGroups.map((group) => (
+        <div class="rounded-xl border border-[#DAD6CC] bg-[#F7F6F2] p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#DAD6CC] pb-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-[#1B1F26]">{group.title}</h2>
+              <p class="mt-0.5 text-xs text-[#5D6678]">{group.desc}</p>
+            </div>
+            <span class={`rounded border px-2.5 py-1 text-xs font-bold whitespace-nowrap ${group.badgeCls}`}>
+              共 {group.items.length} 家
+            </span>
+          </div>
+
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {group.items.map((item) => (
+              <div class="flex flex-col justify-between rounded-lg border border-[#DAD6CC] bg-white p-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <a
+                      href={`/reviews/${item.brand.slug}/`}
+                      class="text-sm font-extrabold text-[#1B1F26] whitespace-nowrap hover:text-[#7A1E3D]"
+                    >
+                      #{item.effective_rank} {item.brand.name}
+                    </a>
+                    <span class="font-mono text-xs font-bold text-[#7A1E3D] whitespace-nowrap">
+                      {item.score.total} 分
+                    </span>
+                  </div>
+                  <div class="mt-1.5 text-xs text-[#5D6678]">
+                    {item.brand.line_type_raw} · {formatMoney(item.brand.min_monthly_price)}起
+                  </div>
+                </div>
+                <div class="mt-3 flex items-center justify-between gap-2 border-t border-[#EAE8E1] pt-2.5">
+                  <a
+                    href={`/reviews/${item.brand.slug}/`}
+                    class="text-xs font-semibold text-[#3D5A80] whitespace-nowrap hover:underline"
+                  >
+                    参数档案
+                  </a>
+                  <AffiliateLink
+                    href={item.brand.affiliate_url}
+                    className="rounded bg-[#7A1E3D] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#5A132B]"
+                  >
+                    官网
+                  </AffiliateLink>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</ClaretLedgerShell>

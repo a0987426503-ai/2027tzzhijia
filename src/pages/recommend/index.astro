@@ -1,0 +1,50 @@
+---
+import ClaretLedgerShell from '../../layouts/ClaretLedgerShell.astro';
+import { ledgerSite, topicCatalog } from '../../lib/ledger-store.ts';
+---
+
+<ClaretLedgerShell
+  title="2027 八大高频场景选型专题"
+  description="按预算门槛、长期年付、不限时流量包、IEPL 专线、大流量与 AI 编程等八大需求筛选 2027 匹配服务商。"
+  canonicalPath="/recommend/"
+  breadcrumbs={[
+    { name: ledgerSite.ui_meta.nav_home_label, url: '/' },
+    { name: '场景选型', url: '/recommend/' },
+  ]}
+>
+  <section class="rounded-xl border border-[#DAD6CC] bg-white p-6">
+    <span class="inline-flex items-center rounded bg-[#7A1E3D] px-2.5 py-0.5 text-xs font-bold text-white whitespace-nowrap">
+      场景选型导航
+    </span>
+    <h1 class="mt-3 text-2xl font-extrabold text-[#1B1F26] sm:text-3xl">
+      2027 八大高频使用场景选型专题
+    </h1>
+    <p class="mt-2 text-sm text-[#3B4252]">
+      根据自身使用周期、流量体量与预算约束直达对应筛选结果，避免盲目按单一总榜下单。
+    </p>
+
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {topicCatalog.map((topic) => (
+        <a
+          href={`/recommend/${topic.slug}/`}
+          class="flex flex-col justify-between rounded-xl border border-[#DAD6CC] bg-[#F7F6F2] p-5 transition-colors hover:border-[#7A1E3D] hover:bg-white"
+        >
+          <div>
+            <div class="flex flex-wrap gap-1.5">
+              {topic.target_keywords.slice(0, 3).map((kw) => (
+                <span class="rounded bg-white px-2 py-0.5 text-[11px] font-semibold text-[#3D5A80] whitespace-nowrap">
+                  {kw}
+                </span>
+              ))}
+            </div>
+            <h2 class="mt-2.5 text-base font-extrabold text-[#1B1F26]">{topic.title}</h2>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#3B4252]">{topic.summary}</p>
+          </div>
+          <div class="mt-4 text-xs font-bold text-[#7A1E3D] whitespace-nowrap">
+            进入专题筛选 →
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</ClaretLedgerShell>

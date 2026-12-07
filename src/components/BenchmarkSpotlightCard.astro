@@ -1,0 +1,95 @@
+---
+import AffiliateLink from './AffiliateLink.astro';
+import { formatMoney, formatUnitGb } from '../lib/benchmark-calc.ts';
+import type { EvaluatedProvider } from '../types/ledger.ts';
+
+interface Props {
+  provider: EvaluatedProvider;
+  label?: string;
+}
+
+const { provider, label = '2027 首席基准推荐' } = Astro.props;
+const { brand } = provider;
+---
+
+<div class="overflow-hidden rounded-xl border border-[#7A1E3D]/30 bg-[#1A1D23] text-white shadow-sm">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#7A1E3D] px-5 py-2.5">
+    <span class="text-xs font-bold tracking-wide text-white whitespace-nowrap">
+      {label} · #{provider.effective_rank} {brand.name}
+    </span>
+    <span class="rounded bg-white/15 px-2.5 py-0.5 font-mono text-xs font-bold text-white whitespace-nowrap">
+      评分 {provider.score.total} / 100
+    </span>
+  </div>
+
+  <div class="p-5 space-y-4">
+    <div class="flex flex-wrap items-baseline justify-between gap-3">
+      <div>
+        <h2 class="text-xl font-extrabold tracking-tight text-white">
+          {brand.name}
+          <span class="ml-2 text-xs font-semibold text-[#F3C8D6] whitespace-nowrap">
+            {brand.line_type_raw} · {brand.protocols_raw}
+          </span>
+        </h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
+          {brand.highlight_summary}
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div class="rounded-lg border border-white/10 bg-white/5 px-3 py-2.5">
+        <div class="text-xs text-slate-400 whitespace-nowrap">月付起步价</div>
+        <div class="mt-0.5 text-base font-extrabold text-white tabular-nums whitespace-nowrap">
+          {formatMoney(brand.min_monthly_price)}
+        </div>
+      </div>
+      <div class="rounded-lg border border-white/10 bg-white/5 px-3 py-2.5">
+        <div class="text-xs text-slate-400 whitespace-nowrap">主力年付折算</div>
+        <div class="mt-0.5 text-base font-extrabold text-white tabular-nums whitespace-nowrap">
+          {provider.cheapest_annual ? `${formatMoney(provider.cheapest_annual.price)}/年` : '按月灵活'}
+        </div>
+      </div>
+      <div class="rounded-lg border border-white/10 bg-white/5 px-3 py-2.5">
+        <div class="text-xs text-slate-400 whitespace-nowrap">最优单价</div>
+        <div class="mt-0.5 text-base font-extrabold text-[#F3C8D6] tabular-nums whitespace-nowrap">
+          {formatUnitGb(provider.best_price_per_gb)}
+        </div>
+      </div>
+      <div class="rounded-lg border border-white/10 bg-white/5 px-3 py-2.5">
+        <div class="text-xs text-slate-400 whitespace-nowrap">运营起始年份</div>
+        <div class="mt-0.5 text-base font-extrabold text-white tabular-nums whitespace-nowrap">
+          {brand.launched_year ? `${brand.launched_year} 年` : '见官网'}
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+      <div class="flex flex-wrap items-center gap-2">
+        {brand.promo_code && (
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-[#F3C8D6]/40 bg-[#7A1E3D]/35 px-3 py-1.5 text-xs font-semibold text-[#FDE8EF] whitespace-nowrap">
+            专属优惠码：<code class="font-mono font-bold text-white">{brand.promo_code}</code>
+          </span>
+        )}
+        <span class="inline-flex items-center rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-slate-300 whitespace-nowrap">
+          {brand.plans_summary}
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <AffiliateLink
+          href={brand.affiliate_url}
+          className="inline-flex items-center justify-center rounded-md bg-[#7A1E3D] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#99294F]"
+        >
+          直达 {brand.name} 官网
+        </AffiliateLink>
+        <a
+          href={`/reviews/${brand.slug}/`}
+          class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-white/20"
+        >
+          核验档案详情
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

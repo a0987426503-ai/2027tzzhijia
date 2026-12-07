@@ -1,0 +1,90 @@
+---
+import ClaretLedgerShell from '../../layouts/ClaretLedgerShell.astro';
+import { formatMoney, formatUnitGb } from '../../lib/benchmark-calc.ts';
+import {
+  evaluatedCatalog,
+  ledgerSite,
+  ledgerStats,
+} from '../../lib/ledger-store.ts';
+---
+
+<ClaretLedgerShell
+  title="2027 全库统计分布与资费台账"
+  description="全库 20 家服务商与 57 档公开套餐的统计分布、月付中位数、专线占比与每 GB 成本区间总览。"
+  canonicalPath="/database/"
+  breadcrumbs={[
+    { name: ledgerSite.ui_meta.nav_home_label, url: '/' },
+    { name: '统计分布', url: '/database/' },
+  ]}
+>
+  <section class="rounded-xl border border-[#DAD6CC] bg-white p-6">
+    <span class="inline-flex items-center rounded bg-[#3D5A80] px-2.5 py-0.5 text-xs font-bold text-white whitespace-nowrap">
+      统计分布库
+    </span>
+    <h1 class="mt-3 text-2xl font-extrabold text-[#1B1F26] sm:text-3xl">
+      2027 全库资费与传输架构统计分布
+    </h1>
+
+    <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div class="rounded-lg bg-[#F7F6F2] p-4">
+        <div class="text-xs text-[#5D6678] whitespace-nowrap">月付最低起步</div>
+        <div class="mt-1 font-mono text-xl font-extrabold text-[#1B1F26]">
+          {formatMoney(ledgerStats.min_monthly_price)}
+        </div>
+      </div>
+      <div class="rounded-lg bg-[#F7F6F2] p-4">
+        <div class="text-xs text-[#5D6678] whitespace-nowrap">月付中位门槛</div>
+        <div class="mt-1 font-mono text-xl font-extrabold text-[#7A1E3D]">
+          {formatMoney(ledgerStats.median_min_monthly_price)}
+        </div>
+      </div>
+      <div class="rounded-lg bg-[#F7F6F2] p-4">
+        <div class="text-xs text-[#5D6678] whitespace-nowrap">支持年付品牌</div>
+        <div class="mt-1 font-mono text-xl font-extrabold text-[#3D5A80]">
+          {ledgerStats.annual_plan_brands} 家
+        </div>
+      </div>
+      <div class="rounded-lg bg-[#F7F6F2] p-4">
+        <div class="text-xs text-[#5D6678] whitespace-nowrap">不限时按量品牌</div>
+        <div class="mt-1 font-mono text-xl font-extrabold text-[#1B5E3C]">
+          {ledgerStats.onetime_plan_brands} 家
+        </div>
+      </div>
+    </div>
+
+    <div class="ledger-table-wrap mt-6 rounded-lg border border-[#DAD6CC]">
+      <table class="min-w-[760px] text-left text-xs">
+        <thead class="bg-[#EAE8E1] font-bold text-[#1B1F26]">
+          <tr>
+            <th class="px-4 py-3 whitespace-nowrap">品牌</th>
+            <th class="px-4 py-3 whitespace-nowrap">套餐数</th>
+            <th class="px-4 py-3 whitespace-nowrap">月付起步</th>
+            <th class="px-4 py-3 whitespace-nowrap">年付起步</th>
+            <th class="px-4 py-3 whitespace-nowrap">最优单价</th>
+            <th class="px-4 py-3 whitespace-nowrap">核验日期</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#EAE8E1] bg-white">
+          {evaluatedCatalog.map((item) => (
+            <tr class="hover:bg-[#F7F6F2]">
+              <td class="px-4 py-3 font-bold text-[#1B1F26] whitespace-nowrap">
+                <a href={`/reviews/${item.brand.slug}/`} class="hover:text-[#7A1E3D]">
+                  #{item.effective_rank} {item.brand.name}
+                </a>
+              </td>
+              <td class="px-4 py-3 font-mono whitespace-nowrap">{item.plans.length} 档</td>
+              <td class="px-4 py-3 font-mono whitespace-nowrap">{formatMoney(item.brand.min_monthly_price)}</td>
+              <td class="px-4 py-3 font-mono whitespace-nowrap">
+                {item.cheapest_annual ? formatMoney(item.cheapest_annual.price) : '无年付'}
+              </td>
+              <td class="px-4 py-3 font-mono font-semibold text-[#7A1E3D] whitespace-nowrap">
+                {formatUnitGb(item.best_price_per_gb)}
+              </td>
+              <td class="px-4 py-3 font-mono text-[#5D6678] whitespace-nowrap">{item.brand.data_updated_at}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</ClaretLedgerShell>

@@ -1,0 +1,29 @@
+---
+import ClaretLedgerShell from '../../layouts/ClaretLedgerShell.astro';
+import EditorialCriterionBox from '../../components/EditorialCriterionBox.astro';
+import { ledgerSite } from '../../lib/ledger-store.ts';
+---
+
+<ClaretLedgerShell
+  title="免责声明与推广合作披露"
+  description="2027 跨境梯测录的合规声明、推广返佣透明度说明与使用注意事项。"
+  canonicalPath="/disclaimer/"
+  breadcrumbs={[
+    { name: ledgerSite.ui_meta.nav_home_label, url: '/' },
+    { name: '免责声明', url: '/disclaimer/' },
+  ]}
+>
+  <section class="rounded-xl border border-[#DAD6CC] bg-white p-6 space-y-4">
+    <span class="inline-flex items-center rounded bg-[#7A1E3D] px-2.5 py-0.5 text-xs font-bold text-white whitespace-nowrap">
+      合规与披露
+    </span>
+    <h1 class="text-2xl font-extrabold text-[#1B1F26] sm:text-3xl">
+      免责声明与推广合作透明度说明
+    </h1>
+    <p class="text-sm leading-relaxed text-[#3B4252]">{ledgerSite.disclosure.footer_disclaimer}</p>
+    <p class="text-sm leading-relaxed text-[#3B4252]">{ledgerSite.disclosure.affiliate_disclosure}</p>
+    <p class="text-sm leading-relaxed text-[#3B4252]">{ledgerSite.disclosure.no_fabrication_policy}</p>
+  </section>
+
+  <EditorialCriterionBox />
+</ClaretLedgerShell>

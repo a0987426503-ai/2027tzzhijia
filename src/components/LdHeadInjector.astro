@@ -1,0 +1,50 @@
+---
+import type { NavCrumb, StructuredSchemaObject } from '../types/ledger.ts';
+import { ledgerSite } from '../lib/ledger-store.ts';
+
+interface Props {
+  breadcrumbs?: NavCrumb[];
+  schemas?: StructuredSchemaObject[];
+  pageUrl: string;
+}
+
+const { breadcrumbs = [], schemas = [], pageUrl } = Astro.props;
+const origin = ledgerSite.base_url.replace(/\/$/, '');
+
+const allSchemas: StructuredSchemaObject[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: ledgerSite.site_name,
+    url: `${origin}/`,
+    inLanguage: ledgerSite.language,
+  },
+];
+
+if (breadcrumbs.length > 0) {
+  allSchemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((crumb, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: crumb.name,
+      item: crumb.url.startsWith('http')
+        ? crumb.url
+        : `${origin}${crumb.url.startsWith('/') ? crumb.url : `/${crumb.url}`}`,
+    })),
+  });
+}
+
+for (const s of schemas) {
+  allSchemas.push({
+    '@context': 'https://schema.org',
+    url: pageUrl,
+    ...s,
+  });
+}
+---
+
+{allSchemas.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

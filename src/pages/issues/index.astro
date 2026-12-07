@@ -1,0 +1,41 @@
+---
+import ClaretLedgerShell from '../../layouts/ClaretLedgerShell.astro';
+import { ledgerSite, troubleshootGuides } from '../../lib/ledger-store.ts';
+---
+
+<ClaretLedgerShell
+  title="2027 订阅连接故障排查手册"
+  description="针对订阅拉取失败、晚高峰卡顿、系统时间偏差、TUN 冲突与 AI 地区受限的系统化排障指南。"
+  canonicalPath="/issues/"
+  breadcrumbs={[
+    { name: ledgerSite.ui_meta.nav_home_label, url: '/' },
+    { name: '排障手册', url: '/issues/' },
+  ]}
+>
+  <section class="rounded-xl border border-[#DAD6CC] bg-white p-6">
+    <span class="inline-flex items-center rounded bg-[#7A1E3D] px-2.5 py-0.5 text-xs font-bold text-white whitespace-nowrap">
+      排障与恢复清单
+    </span>
+    <h1 class="mt-3 text-2xl font-extrabold text-[#1B1F26] sm:text-3xl">
+      2027 常见订阅与连网故障排查手册
+    </h1>
+
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      {troubleshootGuides.map((issue) => (
+        <a
+          href={`/issues/${issue.slug}/`}
+          class="flex flex-col justify-between rounded-xl border border-[#DAD6CC] bg-[#F7F6F2] p-5 transition-colors hover:border-[#7A1E3D] hover:bg-white"
+        >
+          <div>
+            <span class="rounded bg-[#FDF2F5] px-2 py-0.5 text-[11px] font-bold text-[#7A1E3D] whitespace-nowrap">
+              {issue.category}
+            </span>
+            <h2 class="mt-2.5 text-base font-extrabold text-[#1B1F26]">{issue.title}</h2>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#3B4252]">{issue.summary}</p>
+          </div>
+          <div class="mt-4 text-xs font-bold text-[#7A1E3D] whitespace-nowrap">查看排障步骤 →</div>
+        </a>
+      ))}
+    </div>
+  </section>
+</ClaretLedgerShell>

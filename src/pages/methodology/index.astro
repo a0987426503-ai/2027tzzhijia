@@ -1,0 +1,48 @@
+---
+import ClaretLedgerShell from '../../layouts/ClaretLedgerShell.astro';
+import EditorialCriterionBox from '../../components/EditorialCriterionBox.astro';
+import { ledgerSite, ledgerStats } from '../../lib/ledger-store.ts';
+---
+
+<ClaretLedgerShell
+  title="2027 量化评分与核验方法论"
+  description="详细说明 2027 跨境梯测录如何按专线架构、协议栈、资费透明度与每 GB 成本计算全库评分与三梯队归属。"
+  canonicalPath="/methodology/"
+  breadcrumbs={[
+    { name: ledgerSite.ui_meta.nav_home_label, url: '/' },
+    { name: '评分模型', url: '/methodology/' },
+  ]}
+>
+  <section class="rounded-xl border border-[#DAD6CC] bg-white p-6 space-y-5">
+    <span class="inline-flex items-center rounded bg-[#3D5A80] px-2.5 py-0.5 text-xs font-bold text-white whitespace-nowrap">
+      量化计算模型
+    </span>
+    <h1 class="text-2xl font-extrabold text-[#1B1F26] sm:text-3xl">
+      2027 评分体系与三梯队定级口径
+    </h1>
+    <p class="text-sm leading-relaxed text-[#3B4252]">
+      {ledgerSite.disclosure.methodology_note} 当前核验日期为 {ledgerSite.data_updated_at}，覆盖 {ledgerStats.total_brands} 家品牌与 {ledgerStats.total_plans} 档套餐。
+    </p>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-lg border border-[#DAD6CC] bg-[#F7F6F2] p-4">
+        <div class="text-xs font-bold text-[#7A1E3D] whitespace-nowrap">传输架构 (30 分)</div>
+        <p class="mt-1.5 text-xs text-[#3B4252]">IEPL/IPLC 专线计 30 分，BGP 多线融合计 24 分，常规中转/直连计 14 分。</p>
+      </div>
+      <div class="rounded-lg border border-[#DAD6CC] bg-[#F7F6F2] p-4">
+        <div class="text-xs font-bold text-[#7A1E3D] whitespace-nowrap">现代协议栈 (15 分)</div>
+        <p class="mt-1.5 text-xs text-[#3B4252]">支持 VLESS、Trojan、Hysteria2 等现代加密传输协议计满 15 分。</p>
+      </div>
+      <div class="rounded-lg border border-[#DAD6CC] bg-[#F7F6F2] p-4">
+        <div class="text-xs font-bold text-[#7A1E3D] whitespace-nowrap">资费透明度 (18 分)</div>
+        <p class="mt-1.5 text-xs text-[#3B4252]">综合考察月付起步公开、梯度套餐完备度、运营年份披露与优惠码核验。</p>
+      </div>
+      <div class="rounded-lg border border-[#DAD6CC] bg-[#F7F6F2] p-4">
+        <div class="text-xs font-bold text-[#7A1E3D] whitespace-nowrap">单位成本与兼容 (37 分)</div>
+        <p class="mt-1.5 text-xs text-[#3B4252]">结合每 GB 流量成本、多设备并发规则、通用客户端支持与数据时效综合加总。</p>
+      </div>
+    </div>
+  </section>
+
+  <EditorialCriterionBox />
+</ClaretLedgerShell>

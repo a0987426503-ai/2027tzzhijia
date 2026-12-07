@@ -1,0 +1,40 @@
+---
+import ClaretLedgerShell from '../../layouts/ClaretLedgerShell.astro';
+import { ledgerSite, matchupPairs } from '../../lib/ledger-store.ts';
+---
+
+<ClaretLedgerShell
+  title="2027 服务商 1v1 同档位对比矩阵"
+  description="逐对拆解热门机场服务商的起步月付、年付折扣、IEPL/IPLC 专线架构与优惠码差异。"
+  canonicalPath="/compare/"
+  breadcrumbs={[
+    { name: ledgerSite.ui_meta.nav_home_label, url: '/' },
+    { name: '1v1 对比', url: '/compare/' },
+  ]}
+>
+  <section class="rounded-xl border border-[#DAD6CC] bg-white p-6">
+    <span class="inline-flex items-center rounded bg-[#7A1E3D] px-2.5 py-0.5 text-xs font-bold text-white whitespace-nowrap">
+      1v1 规格双栏对照
+    </span>
+    <h1 class="mt-3 text-2xl font-extrabold text-[#1B1F26] sm:text-3xl">
+      2027 服务商 1v1 横向对比中心
+    </h1>
+    <p class="mt-2 text-sm text-[#3B4252]">
+      将同预算档位、同专线底座的服务商成对排布，快速看清月付试错价与年付折算差距。
+    </p>
+
+    <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {matchupPairs.map((pair) => (
+        <a
+          href={`/compare/${pair.pair}/`}
+          class="flex items-center justify-between gap-3 rounded-xl border border-[#DAD6CC] bg-[#F7F6F2] px-4 py-3.5 transition-colors hover:border-[#7A1E3D] hover:bg-white"
+        >
+          <span class="text-sm font-bold text-[#1B1F26] whitespace-nowrap">{pair.title}</span>
+          <span class="rounded bg-[#FDF2F5] px-2.5 py-1 text-xs font-bold text-[#7A1E3D] whitespace-nowrap">
+            展开比对
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+</ClaretLedgerShell>

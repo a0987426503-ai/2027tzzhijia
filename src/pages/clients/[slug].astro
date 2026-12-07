@@ -1,0 +1,53 @@
+---
+import ClaretLedgerShell from '../../layouts/ClaretLedgerShell.astro';
+import LongformReaderView from '../../components/LongformReaderView.astro';
+import { clientManuals, ledgerSite } from '../../lib/ledger-store.ts';
+import type { ClientAppGuide } from '../../types/ledger.ts';
+
+export function getStaticPaths() {
+  return clientManuals.map((client) => ({
+    params: { slug: client.slug },
+    props: { client },
+  }));
+}
+
+interface Props {
+  client: ClientAppGuide;
+}
+
+const { client } = Astro.props;
+---
+
+<ClaretLedgerShell
+  title={client.title}
+  description={client.summary}
+  canonicalPath={`/clients/${client.slug}/`}
+  ogType="article"
+  breadcrumbs={[
+    { name: ledgerSite.ui_meta.nav_home_label, url: '/' },
+    { name: '客户端库', url: '/clients/' },
+    { name: client.name, url: `/clients/${client.slug}/` },
+  ]}
+  schemas={[
+    {
+      '@type': 'TechArticle',
+      headline: client.title,
+      dateModified: client.updated_at,
+      author: { '@type': 'Organization', name: ledgerSite.site_name },
+    },
+  ]}
+>
+  <LongformReaderView
+    kicker={`客户端手册 · ${client.name}`}
+    title={client.title}
+    summary={client.summary}
+    coreTakeaway={client.core_takeaway}
+    updatedAt={client.updated_at}
+    metaTags={[...client.platforms, ...client.supported_protocols]}
+    sections={client.sections}
+    comparisonTable={client.comparison_table}
+    actionChecklist={client.setup_steps_outline}
+    checklistHeading="配置与导入流程"
+    faqs={client.faqs}
+  />
+</ClaretLedgerShell>

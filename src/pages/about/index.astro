@@ -1,0 +1,32 @@
+---
+import ClaretLedgerShell from '../../layouts/ClaretLedgerShell.astro';
+import EditorialCriterionBox from '../../components/EditorialCriterionBox.astro';
+import { ledgerSite, ledgerStats } from '../../lib/ledger-store.ts';
+---
+
+<ClaretLedgerShell
+  title="关于本站与选型立场"
+  description="了解 2027 跨境梯测录的建站定位、单一真源核验方式与中立评估原则。"
+  canonicalPath="/about/"
+  breadcrumbs={[
+    { name: ledgerSite.ui_meta.nav_home_label, url: '/' },
+    { name: '关于本站', url: '/about/' },
+  ]}
+>
+  <section class="rounded-xl border border-[#DAD6CC] bg-white p-6 space-y-4">
+    <span class="inline-flex items-center rounded bg-[#1A1D23] px-2.5 py-0.5 text-xs font-bold text-white whitespace-nowrap">
+      关于本站
+    </span>
+    <h1 class="text-2xl font-extrabold text-[#1B1F26] sm:text-3xl">
+      关于 {ledgerSite.site_name}
+    </h1>
+    <p class="text-sm leading-relaxed text-[#3B4252]">
+      {ledgerSite.site_name}（{ledgerSite.site_tagline}）专注于将分散在各家面板中的套餐价格、流量重置周期、专线传输底盘与协议兼容性整理为可核对的静态台账。
+    </p>
+    <p class="text-sm leading-relaxed text-[#3B4252]">
+      当前版本共整理 {ledgerStats.total_brands} 家服务商、{ledgerStats.total_plans} 档套餐，全部统计数值与排行位次均在编译阶段由本地数据直接计算产出。
+    </p>
+  </section>
+
+  <EditorialCriterionBox />
+</ClaretLedgerShell>

@@ -1,0 +1,53 @@
+---
+import ClaretLedgerShell from '../../layouts/ClaretLedgerShell.astro';
+import LongformReaderView from '../../components/LongformReaderView.astro';
+import { ledgerSite, troubleshootGuides } from '../../lib/ledger-store.ts';
+import type { TroubleshootManual } from '../../types/ledger.ts';
+
+export function getStaticPaths() {
+  return troubleshootGuides.map((issue) => ({
+    params: { slug: issue.slug },
+    props: { issue },
+  }));
+}
+
+interface Props {
+  issue: TroubleshootManual;
+}
+
+const { issue } = Astro.props;
+---
+
+<ClaretLedgerShell
+  title={issue.title}
+  description={issue.summary}
+  canonicalPath={`/issues/${issue.slug}/`}
+  ogType="article"
+  breadcrumbs={[
+    { name: ledgerSite.ui_meta.nav_home_label, url: '/' },
+    { name: '排障手册', url: '/issues/' },
+    { name: issue.title, url: `/issues/${issue.slug}/` },
+  ]}
+  schemas={[
+    {
+      '@type': 'TechArticle',
+      headline: issue.title,
+      dateModified: issue.updated_at,
+      author: { '@type': 'Organization', name: ledgerSite.site_name },
+    },
+  ]}
+>
+  <LongformReaderView
+    kicker={`排障手册 · ${issue.category}`}
+    title={issue.title}
+    summary={issue.summary}
+    coreTakeaway={issue.core_takeaway}
+    updatedAt={issue.updated_at}
+    metaTags={issue.target_keywords}
+    sections={issue.sections}
+    comparisonTable={issue.comparison_table}
+    actionChecklist={issue.steps}
+    checklistHeading="逐项排障执行清单"
+    faqs={issue.faqs}
+  />
+</ClaretLedgerShell>

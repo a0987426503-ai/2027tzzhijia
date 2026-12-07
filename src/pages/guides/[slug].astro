@@ -1,0 +1,67 @@
+---
+import ClaretLedgerShell from '../../layouts/ClaretLedgerShell.astro';
+import LongformReaderView from '../../components/LongformReaderView.astro';
+import {
+  guideArticles,
+  ledgerSite,
+  walkthroughList,
+} from '../../lib/ledger-store.ts';
+import type { EditorialGuidePost, WalkthroughGuide } from '../../types/ledger.ts';
+
+export function getStaticPaths() {
+  return [
+    ...guideArticles.map((post) => ({
+      params: { slug: post.slug },
+      props: { kind: 'post' as const, entry: post },
+    })),
+    ...walkthroughList.map((tut) => ({
+      params: { slug: tut.slug },
+      props: { kind: 'tutorial' as const, entry: tut },
+    })),
+  ];
+}
+
+interface Props {
+  kind: 'post' | 'tutorial';
+  entry: EditorialGuidePost | WalkthroughGuide;
+}
+
+const { kind, entry } = Astro.props;
+const isPost = kind === 'post';
+const postEntry = isPost ? (entry as EditorialGuidePost) : null;
+const tutEntry = !isPost ? (entry as WalkthroughGuide) : null;
+---
+
+<ClaretLedgerShell
+  title={entry.title}
+  description={entry.summary}
+  canonicalPath={`/guides/${entry.slug}/`}
+  ogType="article"
+  breadcrumbs={[
+    { name: ledgerSite.ui_meta.nav_home_label, url: '/' },
+    { name: '指南教程', url: '/guides/' },
+    { name: entry.title, url: `/guides/${entry.slug}/` },
+  ]}
+  schemas={[
+    {
+      '@type': 'Article',
+      headline: entry.title,
+      dateModified: entry.updated_at,
+      author: { '@type': 'Organization', name: ledgerSite.site_name },
+    },
+  ]}
+>
+  <LongformReaderView
+    kicker={isPost ? postEntry!.category : `实操教程 · ${tutEntry!.difficulty}`}
+    title={entry.title}
+    summary={entry.summary}
+    coreTakeaway={entry.core_takeaway}
+    updatedAt={entry.updated_at}
+    metaTags={entry.target_keywords}
+    sections={entry.sections}
+    comparisonTable={entry.comparison_table}
+    actionChecklist={isPost ? postEntry!.action_steps : tutEntry!.outline}
+    checklistHeading={isPost ? '实操核对清单' : '配置流程大纲'}
+    faqs={entry.faqs}
+  />
+</ClaretLedgerShell>
